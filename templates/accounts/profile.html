@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Profile — EduPredict{% endblock %}
+
+{% block content %}
+<div class="rounded-2xl border border-slate-200/80 bg-white p-8 shadow-soft dark:border-slate-700/80 dark:bg-slate-900 dark:shadow-soft-dark sm:p-10">
+  <header class="border-b border-slate-100 pb-6 dark:border-slate-700">
+    <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Account</p>
+    <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Your profile</h1>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Signed in as <strong class="font-semibold text-slate-900 dark:text-white">{{ user.username }}</strong>.</p>
+  </header>
+
+  <dl class="mt-8 grid gap-6 sm:grid-cols-2">
+    <div class="rounded-xl border border-slate-100 bg-slate-50/50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/40">
+      <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</dt>
+      <dd class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">{{ user.email|default:"—" }}</dd>
+    </div>
+    <div class="rounded-xl border border-slate-100 bg-slate-50/50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/40">
+      <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Name</dt>
+      <dd class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">{{ user.get_full_name|default:"—" }}</dd>
+    </div>
+    <div class="rounded-xl border border-slate-100 bg-slate-50/50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/40">
+      <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Role</dt>
+      <dd class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">{{ user.get_role_display }}</dd>
+    </div>
+    <div class="rounded-xl border border-slate-100 bg-slate-50/50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/40">
+      <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Institution</dt>
+      <dd class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">{{ user.institution|default:"—" }}</dd>
+    </div>
+    <div class="rounded-xl border border-slate-100 bg-slate-50/50 px-4 py-3 dark:border-slate-700 dark:bg-slate-800/40 sm:col-span-2">
+      <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Phone</dt>
+      <dd class="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">{{ user.phone|default:"—" }}</dd>
+    </div>
+  </dl>
+</div>
+{% endblock %}

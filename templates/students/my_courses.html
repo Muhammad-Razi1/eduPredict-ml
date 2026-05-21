@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My courses — EduPredict{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+  <header>
+    <p class="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Student</p>
+    <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">My courses</h1>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+      Rows come from the <strong class="font-semibold text-slate-800 dark:text-slate-200">Enrollment</strong> table — create them in
+      <a href="{% url 'admin:students_enrollment_add' %}" class="font-medium text-indigo-600 underline decoration-indigo-200 underline-offset-2 transition hover:text-indigo-700 hover:decoration-indigo-400 dark:text-indigo-400 dark:decoration-indigo-500/40 dark:hover:text-indigo-300">Django Admin → Enrollments</a>
+      after linking your login to a <strong class="font-semibold text-slate-800 dark:text-slate-200">Student</strong> record.
+    </p>
+  </header>
+
+  {% if not student_record %}
+    <div class="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50 to-orange-50/50 p-6 shadow-soft dark:border-amber-900/40 dark:from-amber-950/40 dark:to-orange-950/30 dark:shadow-soft-dark">
+      <p class="text-sm font-semibold text-amber-950 dark:text-amber-100">No student profile linked yet</p>
+      <p class="mt-2 text-sm leading-relaxed text-amber-900/90 dark:text-amber-200/90">
+        Ask an admin to add you under <strong>Admin → Students</strong> and set your <strong>User</strong> to this account,
+        then add enrollments for your courses.
+      </p>
+    </div>
+  {% elif not enrollments %}
+    <div class="rounded-2xl border border-slate-200/80 bg-white px-6 py-10 text-center text-sm text-slate-600 shadow-soft dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-400 dark:shadow-soft-dark">
+      You’re linked as a student, but there are no enrollments yet. Use Admin → Enrollments to assign courses.
+    </div>
+  {% else %}
+    <div class="-mx-4 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-soft dark:border-slate-700/80 dark:bg-slate-900 dark:shadow-soft-dark sm:mx-0">
+      <table class="min-w-[560px] w-full divide-y divide-slate-100 text-sm dark:divide-slate-700">
+        <thead class="bg-slate-50/90 dark:bg-slate-800/80">
+          <tr>
+            <th class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Code</th>
+            <th class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Course</th>
+            <th class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Semester</th>
+            <th class="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Grade</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 bg-white dark:divide-slate-700 dark:bg-slate-900">
+          {% for e in enrollments %}
+            <tr class="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/60">
+              <td class="whitespace-nowrap px-5 py-3.5 font-mono text-sm font-medium text-slate-900 dark:text-slate-100">{{ e.course.code }}</td>
+              <td class="px-5 py-3.5 text-slate-800 dark:text-slate-300">{{ e.course.title }}</td>
+              <td class="whitespace-nowrap px-5 py-3.5 text-slate-600 dark:text-slate-400">{{ e.semester }}</td>
+              <td class="whitespace-nowrap px-5 py-3.5 text-slate-600 dark:text-slate-400">{{ e.grade|default:"—" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

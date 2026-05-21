@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}EduPredict{% endblock %}</title>
+  <script>
+    (function () {
+      try {
+        var k = "edupredict-theme";
+        var v = localStorage.getItem(k);
+        if (v === "dark") document.documentElement.classList.add("dark");
+        else if (v === "light") document.documentElement.classList.remove("dark");
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+          },
+          boxShadow: {
+            soft: "0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 4px 16px -4px rgba(15, 23, 42, 0.08)",
+            "soft-dark": "0 2px 12px -2px rgba(0, 0, 0, 0.35), 0 4px 20px -4px rgba(0, 0, 0, 0.45)",
+            nav: "0 1px 0 rgba(15, 23, 42, 0.06)",
+            "nav-dark": "0 1px 0 rgba(148, 163, 184, 0.08)",
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="flex min-h-full flex-col bg-gradient-to-b from-slate-50 via-white to-slate-100 font-sans text-slate-900 antialiased dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 dark:text-slate-100">
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 shadow-nav backdrop-blur-md dark:border-slate-700/80 dark:bg-slate-950/85 dark:shadow-nav-dark">
+    <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 md:gap-x-4">
+        <a href="{% url 'home' %}" class="group order-1 flex min-w-0 shrink-0 items-center gap-3 rounded-xl outline-none ring-indigo-500/0 transition ring-offset-2 focus-visible:ring-2 dark:ring-offset-slate-950">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-sm font-bold tracking-tight text-white shadow-lg shadow-indigo-600/25">
+            EP
+          </span>
+          <span class="flex min-w-0 flex-col leading-tight">
+            <span class="truncate text-base font-semibold tracking-tight text-slate-900 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-400">EduPredict</span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">Learning analytics</span>
+          </span>
+        </a>
+
+        <div class="order-2 ml-auto flex shrink-0 items-center gap-2 md:order-3 md:ml-0">
+          <button type="button" id="theme-toggle" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-amber-300 dark:hover:bg-slate-700" title="Toggle dark mode" aria-label="Toggle dark mode">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+          {% if user.is_authenticated %}
+            <button type="button" id="nav-toggle" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50 md:hidden dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          {% else %}
+            <a href="{% url 'login' %}" class="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 sm:px-5">
+              Log in
+            </a>
+          {% endif %}
+        </div>
+
+      {% if user.is_authenticated %}
+        <nav id="main-nav" class="order-3 hidden max-h-[calc(100vh-8rem)] w-full flex-col gap-1 overflow-y-auto border-t border-slate-200/80 pt-3 dark:border-slate-700/80 md:order-2 md:flex md:max-h-none md:w-auto md:min-w-0 md:flex-1 md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-1.5 md:border-t-0 md:pt-0">
+          <div class="mb-1 hidden rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-xs font-medium text-slate-600 shadow-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 md:mb-0 md:mr-1 md:flex md:max-w-[200px] lg:max-w-none">
+            <span class="truncate">{{ user.username }}</span>
+            {% if user.role %}
+              <span class="ml-2 shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:bg-slate-700 dark:text-slate-300">{{ user.get_role_display }}</span>
+            {% endif %}
+          </div>
+
+          <a href="{% url 'analytics_dashboard' %}" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-3 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 md:inline-flex">
+            Dashboard
+          </a>
+          <a href="{% url 'notification_list' %}" class="inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-950 md:inline-flex md:justify-start">
+            Alerts
+            {% if unread_notification_count %}
+              <span class="inline-flex min-h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold leading-none text-white">{{ unread_notification_count }}</span>
+            {% endif %}
+          </a>
+          <a href="{% url 'support_ticket_list' %}" class="rounded-xl px-3 py-2.5 text-center text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-950 md:text-left">Support</a>
+          <a href="{% url 'profile' %}" class="rounded-xl px-3 py-2.5 text-center text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-950 md:text-left">Profile</a>
+          {% if user.role == 'student' %}
+            <a href="{% url 'student_my_courses' %}" class="rounded-xl px-3 py-2.5 text-center text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-950 md:text-left">Courses</a>
+          {% endif %}
+          {% if user.role == 'admin' or user.role == 'analyst' or user.is_superuser %}
+            <a href="{% url 'ingestion_upload' %}" class="rounded-xl px-3 py-2.5 text-center text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-950 md:text-left">Upload</a>
+            <a href="{% url 'analytics_ml_status' %}" class="rounded-xl px-3 py-2.5 text-center text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-950 md:text-left">ML</a>
+          {% endif %}
+          {% if user.is_superuser or user.role == 'admin' %}
+            <a href="{% url 'register' %}" class="rounded-xl px-3 py-2.5 text-center text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white dark:focus-visible:ring-offset-slate-950 md:text-left">Register</a>
+          {% endif %}
+          <form method="post" action="{% url 'logout' %}" class="md:inline">
+            {% csrf_token %}
+            <button type="submit" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:focus-visible:ring-offset-slate-950 md:w-auto">
+              Log out
+            </button>
+          </form>
+        </nav>
+      {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+    {% if messages %}
+      <ul class="mb-8 space-y-3">
+        {% for message in messages %}
+          <li class="flex gap-3 rounded-2xl border px-4 py-3 text-sm shadow-soft dark:shadow-soft-dark
+            {% if message.tags == 'success' %}border-emerald-200/80 bg-white border-l-4 border-l-emerald-500 text-emerald-900 dark:border-emerald-900/40 dark:bg-slate-900 dark:text-emerald-100
+            {% elif message.tags == 'error' %}border-rose-200/80 bg-white border-l-4 border-l-rose-500 text-rose-900 dark:border-rose-900/40 dark:bg-slate-900 dark:text-rose-100
+            {% else %}border-slate-200/80 bg-white border-l-4 border-l-slate-400 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200{% endif %}">
+            <span class="font-medium leading-relaxed">{{ message }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-auto border-t border-slate-200/80 bg-white/60 py-6 text-center backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-950/60 sm:py-8">
+    <p class="text-xs font-medium text-slate-500 dark:text-slate-400">EduPredict · Educational analytics prototype</p>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("theme-toggle");
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var root = document.documentElement;
+          root.classList.toggle("dark");
+          try {
+            localStorage.setItem("edupredict-theme", root.classList.contains("dark") ? "dark" : "light");
+          } catch (e) {}
+        });
+      }
+      var navBtn = document.getElementById("nav-toggle");
+      var nav = document.getElementById("main-nav");
+      function syncNav() {
+        if (!nav || !navBtn) return;
+        if (window.matchMedia("(min-width: 768px)").matches) {
+          nav.classList.remove("hidden");
+          nav.classList.add("flex");
+          navBtn.setAttribute("aria-expanded", "false");
+        } else {
+          nav.classList.add("hidden");
+          nav.classList.remove("flex");
+          navBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+      if (navBtn && nav) {
+        navBtn.addEventListener("click", function () {
+          if (window.matchMedia("(min-width: 768px)").matches) return;
+          var open = nav.classList.contains("hidden");
+          if (open) {
+            nav.classList.remove("hidden");
+            nav.classList.add("flex");
+            navBtn.setAttribute("aria-expanded", "true");
+          } else {
+            nav.classList.add("hidden");
+            nav.classList.remove("flex");
+            navBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+        window.addEventListener("resize", syncNav);
+        syncNav();
+      }
+    })();
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
